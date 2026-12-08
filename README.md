@@ -79,7 +79,7 @@ Turn your phone sideways or use a tablet, and you get the full TV-style grid.
 - ⏱️ **Live now-line** across the grid, with **New** and **Live** badges on shows
 - 📝 **Show details**: artwork, description, running time, a progress bar for what's on now, and what's up next
 - 🔄 **Always fresh.** Listings update every 6 hours and are saved for offline use, and the app updates itself with fixes and new features
-- 🛟 **Report a problem** straight from the app: it opens your email with the app version filled in
+- 🛟 **Report a problem** straight from the app: it opens a GitHub issue with the app version filled in
 - 🔒 **Private.** No account, no ads, no tracking. Your watchlist and favourites stay on your phone ([privacy policy](https://epgog.com/privacy.html))
 
 ## Channels
@@ -136,7 +136,7 @@ On a computer, scroll sideways through the guide with a trackpad, or hold **Shif
 
 EPG OG is free and always will be. If it saves you some channel surfing, you can [buy me a coffee ☕](https://buymeacoffee.com/epgog). It helps keep the listings running.
 
-Missing a channel, found a bug or have an idea? Email **[support@epgog.com](mailto:support@epgog.com)** or [open an issue](https://github.com/EPG-OG/epg-og/issues).
+Missing a channel, found a bug or have an idea? [Open an issue](https://github.com/EPG-OG/epg-og/issues) on GitHub.
 
 ## Disclaimer
 

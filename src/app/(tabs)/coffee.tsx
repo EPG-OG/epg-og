@@ -6,7 +6,7 @@ import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Constants from 'expo-constants';
 import { WhatsNewModal } from '../../components/WhatsNew';
-import { BUY_ME_A_COFFEE_URL } from '../../config';
+import { BUY_ME_A_COFFEE_URL, ISSUES_URL } from '../../config';
 import { isWebsite, showTipJar } from '../../distribution';
 import { useGuide } from '../../epg/useGuide';
 import { usePreferences } from '../../preferences/PreferencesContext';
@@ -28,7 +28,8 @@ export default function CoffeeScreen() {
     `${Platform.OS} ${Platform.Version}`,
     ...(guide ? [`Listings from ${formatDay(guide.generatedAt)}, ${formatTime(guide.generatedAt)}`] : []),
   ].join('\n');
-  const reportUrl = `mailto:support@epgog.com?subject=${encodeURIComponent('EPG OG problem report')}&body=${encodeURIComponent(reportBody)}`;
+  // A new GitHub issue with the details filled in. (There's no email support.)
+  const reportUrl = `${ISSUES_URL}/new?title=${encodeURIComponent('Problem: ')}&body=${encodeURIComponent(reportBody)}`;
 
   return (
     <SafeAreaView edges={['top']} style={styles.root}>
@@ -105,13 +106,16 @@ export default function CoffeeScreen() {
 
         <View style={styles.about}>
           <Text style={styles.aboutTitle}>Something not working?</Text>
-          <Text style={styles.aboutText}>This opens your email app with the app version already filled in. Nothing is sent until you press send.</Text>
+          <Text style={styles.aboutText}>
+            This opens a new issue on GitHub with the app version already filled in. You'll need a free GitHub account, and
+            nothing is posted until you submit it. Issues are public, so please don't include personal details.
+          </Text>
           <Pressable
-            onPress={() => Linking.openURL(reportUrl).catch(() => {})}
+            onPress={() => WebBrowser.openBrowserAsync(reportUrl).catch(() => {})}
             style={({ pressed }) => [styles.report, pressed && { opacity: 0.85 }]}
             accessibilityRole="button"
           >
-            <Ionicons name="mail-outline" size={18} color={colors.accent} />
+            <Ionicons name="logo-github" size={18} color={colors.accent} />
             <Text style={styles.reportText}>Report a problem</Text>
           </Pressable>
         </View>
@@ -126,7 +130,7 @@ export default function CoffeeScreen() {
               or asks for payment details. If a version does, it isn't from us.
             </Text>
             <Text style={styles.aboutText}>
-              Questions? <Text style={styles.link} onPress={() => Linking.openURL('mailto:support@epgog.com')}>support@epgog.com</Text>
+              Questions? <Text style={styles.link} onPress={() => WebBrowser.openBrowserAsync(ISSUES_URL)}>Ask on GitHub</Text>
             </Text>
           </View>
         </View>
